@@ -7,40 +7,66 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>JARVIS</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --accent:#00d4ff; --accent2:#22d3ee; --deep:#0369a1; --ok:#22c55e; --warn:#fbbf24; --err:#ff5c7a;
-  --txt:#fff; --muted:#7dd3fc; --panel:rgba(2,25,45,.88); --panel-strong:rgba(2,25,45,.95);
-  --line:rgba(0,212,255,.45); --placeholder:#6ea8c7; --usertxt:#001018;
-  --bg:radial-gradient(circle at 50% 0%, #0a2a4a 0%, #020a14 45%, #000 100%);
+  --txt:#fff; --muted:#7dd3fc; --panel:rgba(2,25,45,.80); --panel-strong:rgba(2,25,45,.94);
+  --line:rgba(0,212,255,.40); --line-strong:rgba(0,212,255,.75); --placeholder:#6ea8c7; --usertxt:#001018;
+  --glow:rgba(0,212,255,.55);
+  --bg:radial-gradient(circle at 50% -10%, #0e3358 0%, #071a2e 40%, #020a14 70%, #000 100%);
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
+body[data-accent="violet"]{
+  --accent:#a78bfa; --accent2:#c084fc; --deep:#6d28d9; --line:rgba(167,139,250,.40); --line-strong:rgba(167,139,250,.75);
+  --muted:#c4b5fd; --glow:rgba(167,139,250,.55);
+  --bg:radial-gradient(circle at 50% -10%, #2c1a54 0%, #180d33 40%, #0d0721 70%, #000 100%);
+}
+body[data-accent="emeraude"]{
+  --accent:#34d399; --accent2:#6ee7b7; --deep:#065f46; --line:rgba(52,211,153,.40); --line-strong:rgba(52,211,153,.75);
+  --muted:#a7f3d0; --glow:rgba(52,211,153,.5);
+  --bg:radial-gradient(circle at 50% -10%, #06382c 0%, #04241d 40%, #02120e 70%, #000 100%);
+}
+body[data-accent="or"]{
+  --accent:#f59e0b; --accent2:#fbbf24; --deep:#92400e; --line:rgba(245,158,11,.40); --line-strong:rgba(245,158,11,.75);
+  --muted:#fde68a; --glow:rgba(245,158,11,.5);
+  --bg:radial-gradient(circle at 50% -10%, #3d2506 0%, #241504 40%, #140b02 70%, #000 100%);
+}
 body.light{
-  --txt:#0f172a; --muted:#0369a1; --panel:rgba(255,255,255,.92); --panel-strong:rgba(255,255,255,.97);
-  --line:#0ea5e9; --placeholder:#64748b; --usertxt:#000;
-  --bg:radial-gradient(circle at 50% 0%, #dbeafe 0%, #eff6ff 45%, #fff 100%);
+  --txt:#0f172a; --muted:#475569; --panel:rgba(255,255,255,.85); --panel-strong:rgba(255,255,255,.96);
+  --line:rgba(2,132,199,.35); --line-strong:rgba(2,132,199,.7); --placeholder:#94a3b8; --usertxt:#fff;
+  --bg:radial-gradient(circle at 50% -10%, #e0f2fe 0%, #f0f9ff 45%, #fff 100%);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#000}
-body{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--txt);display:flex;flex-direction:column;height:100dvh;background:var(--bg);position:relative;transition:background .3s,color .3s}
-body:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,212,255,.03) 2px 3px);pointer-events:none;z-index:0}
+body{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--txt);display:flex;flex-direction:column;height:100dvh;background:var(--bg);position:relative;transition:background .4s,color .4s;overflow:hidden}
+body:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,212,255,.025) 2px 3px);pointer-events:none;z-index:0}
+/* halo animé en fond */
+body:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:.16;filter:blur(60px);top:-180px;left:50%;transform:translateX(-50%);animation:haloDrift 9s ease-in-out infinite;pointer-events:none}
+@keyframes haloDrift{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-42%) translateY(26px)}}
 button{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#lock{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 20%,#0a2a4a,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#fff}
-#lock .reactor{width:120px;height:120px;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 40px var(--accent);display:flex;align-items:center;justify-content:center;font-family:Orbitron;font-size:30px;color:var(--accent);animation:pulse 2s infinite}
+#lock{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 18%,#0d2f52,#000 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#fff;transition:opacity .5s,transform .5s}
+#lock.open{opacity:0;transform:scale(1.06);pointer-events:none}
+#lock .reactor-wrap{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+#lock .reactor{width:110px;height:110px;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 40px var(--accent),inset 0 0 25px rgba(0,212,255,.35);position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font-family:Orbitron;font-size:30px;color:var(--accent);animation:pulse 2s infinite;background:rgba(0,10,20,.6)}
+#lock .reactor-ring{position:absolute;border-radius:50%;border:1px solid transparent}
+#lock .rr1{inset:6px;border-top-color:var(--accent);border-bottom-color:var(--accent);animation:spin 5s linear infinite}
+#lock .rr2{inset:-4px;border-left-color:var(--accent2);border-right-color:var(--accent2);animation:spinRev 9s linear infinite;opacity:.6}
 @keyframes pulse{0%,100%{box-shadow:0 0 20px var(--accent)}50%{box-shadow:0 0 60px var(--accent)}}
-#lock h1{font-family:Orbitron;font-size:34px;letter-spacing:6px}
+#lock h1{font-family:Orbitron;font-size:32px;letter-spacing:6px;background:linear-gradient(90deg,#fff,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 #lock p{color:#7dd3fc;font-size:13px;line-height:1.5}
-#codeInput{width:230px;padding:16px;border-radius:16px;border:2px solid var(--accent);background:rgba(0,20,40,.9);color:#fff;text-align:center;font-size:22px;letter-spacing:8px;outline:none;font-weight:800}
-#codeBtn{padding:14px 34px;border-radius:999px;border:none;background:var(--accent);color:#000;font-weight:900;font-size:15px;cursor:pointer}
+#codeInput{width:230px;padding:16px;border-radius:16px;border:2px solid var(--line);background:rgba(0,20,40,.75);color:#fff;text-align:center;font-size:22px;letter-spacing:8px;outline:none;font-weight:800;transition:border-color .2s;backdrop-filter:blur(8px)}
+#codeInput:focus{border-color:var(--accent)}
+#codeBtn{padding:14px 36px;border-radius:999px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#001018;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 4px 22px var(--glow);transition:transform .15s}
+#codeBtn:active{transform:scale(.95)}
 #codeBtn:disabled{opacity:.5;cursor:not-allowed}
-#codeError{color:var(--err);font-size:13px;min-height:18px;white-space:pre-line}
+#codeError{color:var(--err);font-size:13px;min-height:18px}
 #lock.shake #codeInput{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 header{flex-shrink:0;padding:calc(10px + var(--safe-t)) 12px 4px;position:relative;z-index:2}
 .top-hud{display:flex;gap:8px}
-.hud{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);min-width:0}
+.hud{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 14px rgba(0,0,0,.25)}
 .hud .dot{width:8px;height:8px;background:var(--ok);border-radius:50%;box-shadow:0 0 8px var(--ok);animation:blink 1.2s infinite;flex-shrink:0}
 .hud .dot.off{background:var(--err);box-shadow:0 0 8px var(--err);animation:none}
 @keyframes blink{50%{opacity:.3}}
@@ -50,52 +76,55 @@ header{flex-shrink:0;padding:calc(10px + var(--safe-t)) 12px 4px;position:relati
 #clock{font-family:Orbitron;font-size:14px;letter-spacing:1px}
 .controls{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .controls::-webkit-scrollbar{display:none}
-.ctrl{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(0,212,255,.12);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.2s}
-.ctrl.active{background:var(--accent);color:#000;border-color:var(--accent)}
-.ctrl:active{transform:scale(.96)}
-.orb-wrap{position:relative;width:180px;height:180px;margin:10px auto 0;display:flex;align-items:center;justify-content:center;transition:transform .3s}
-.orb{position:relative;width:128px;height:128px;border-radius:50%;border:none;color:#fff;background:radial-gradient(circle at 35% 30%,#e0faff,#00d4ff 32%,#0369a1 62%,#020a14 100%);box-shadow:0 0 35px var(--accent),0 0 80px #00d4ff66,inset 0 0 30px #ffffff99;display:flex;align-items:center;justify-content:center;animation:orbFloat 3.2s ease-in-out infinite;z-index:2;cursor:pointer;transition:box-shadow .3s,background .3s}
+.ctrl{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.2s;backdrop-filter:blur(10px)}
+.ctrl.active{background:var(--accent);color:#001018;border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.ctrl:active{transform:scale(.95)}
+.orb-wrap{position:relative;width:190px;height:190px;margin:12px auto 0;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.orb{position:relative;width:128px;height:128px;border-radius:50%;border:2px solid rgba(255,255,255,.25);color:#fff;background:radial-gradient(circle at 34% 28%,#eafcff,var(--accent) 30%,var(--deep) 62%,#020a14 100%);box-shadow:0 0 35px var(--accent),0 0 90px var(--glow),inset 0 0 30px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;animation:orbFloat 3.4s ease-in-out infinite;z-index:2;cursor:pointer;transition:box-shadow .3s,background .3s}
 @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.03)}}
 .orb span{font-family:Orbitron;font-size:15px;letter-spacing:3px;text-shadow:0 0 12px #fff;pointer-events:none}
+.orb-glow{position:absolute;width:128px;height:128px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--glow),transparent 30%);animation:spin 3.5s linear infinite;filter:blur(10px);opacity:.8;pointer-events:none}
 .ring{position:absolute;border-radius:50%;pointer-events:none}
-.ring1{width:155px;height:155px;border:2px solid transparent;border-top-color:var(--accent);border-bottom-color:var(--accent);animation:spin 4s linear infinite}
-.ring2{width:178px;height:178px;border:1px solid transparent;border-left-color:var(--accent2);border-right-color:var(--accent2);animation:spinRev 7s linear infinite;opacity:.7}
-.ring3{width:195px;height:195px;border:1px dashed rgba(0,212,255,.45);animation:spin 14s linear infinite}
+.ring1{width:158px;height:158px;border:2px solid transparent;border-top-color:var(--accent);border-bottom-color:var(--accent);animation:spin 4s linear infinite}
+.ring2{width:180px;height:180px;border:1px solid transparent;border-left-color:var(--accent2);border-right-color:var(--accent2);animation:spinRev 7s linear infinite;opacity:.7}
+.ring3{width:198px;height:198px;border:1px dashed var(--line);animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinRev{to{transform:rotate(-360deg)}}
-.base{width:150px;height:18px;margin:2px auto 0;background:radial-gradient(ellipse,#00d4ff88,transparent 70%);border-radius:50%;filter:blur(2px)}
+.base{width:160px;height:18px;margin:2px auto 0;background:radial-gradient(ellipse,var(--glow),transparent 70%);border-radius:50%;filter:blur(3px)}
 .wave{display:flex;gap:3px;align-items:center;justify-content:center;height:22px;margin:8px 0 2px;opacity:.35;transition:opacity .3s}
-.wave span{width:3px;background:var(--accent);border-radius:99px;height:6px}
+.wave span{width:3px;background:var(--accent);border-radius:99px;height:6px;box-shadow:0 0 6px var(--accent)}
 @keyframes waveBar{from{height:5px}to{height:20px}}
-@keyframes orbTalk{0%,100%{transform:scale(1)}25%{transform:scale(1.13) translateY(-2px)}50%{transform:scale(.96)}75%{transform:scale(1.09)}}
+@keyframes orbTalk{0%,100%{transform:scale(1)}25%{transform:scale(1.12) translateY(-2px)}50%{transform:scale(.96)}75%{transform:scale(1.08)}}
 @keyframes orbThink{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.05);filter:brightness(1.25)}}
-.orb-wrap[data-state=speaking] .orb{animation:orbTalk .45s ease-in-out infinite;box-shadow:0 0 55px var(--accent),0 0 120px var(--accent),inset 0 0 40px #fff}
+.orb-wrap[data-state=speaking] .orb{animation:orbTalk .45s ease-in-out infinite;box-shadow:0 0 55px var(--accent),0 0 120px var(--glow),inset 0 0 40px #fff}
 .orb-wrap[data-state=speaking] .ring1{animation-duration:.8s}
 .orb-wrap[data-state=speaking] + .base + .wave{opacity:1}
 .orb-wrap[data-state=speaking] + .base + .wave span{animation:waveBar .4s ease-in-out infinite alternate}
 .wave span:nth-child(2n){animation-delay:.1s!important}
 .wave span:nth-child(3n){animation-delay:.2s!important}
 .wave span:nth-child(5n){animation-delay:.05s!important}
-.orb-wrap[data-state=listening] .orb{background:radial-gradient(circle at 35% 30%,#eafff1,#22c55e 32%,#15803d 62%,#02140a 100%);box-shadow:0 0 55px var(--ok),0 0 120px var(--ok);animation:orbTalk .5s infinite}
+.orb-wrap[data-state=listening] .orb{background:radial-gradient(circle at 35% 30%,#eafff1,#22c55e 32%,#15803d 62%,#02140a 100%);box-shadow:0 0 55px var(--ok),0 0 120px rgba(34,197,94,.5);animation:orbTalk .5s infinite}
 .orb-wrap[data-state=listening] .ring1,.orb-wrap[data-state=listening] .ring2{border-top-color:var(--ok);border-bottom-color:var(--ok);border-left-color:var(--ok);border-right-color:var(--ok)}
 .orb-wrap[data-state=listening] + .base + .wave{opacity:1}
-.orb-wrap[data-state=listening] + .base + .wave span{background:var(--ok);animation:waveBar .5s ease-in-out infinite alternate}
-.orb-wrap[data-state=thinking] .orb{animation:orbThink 1s ease-in-out infinite;background:radial-gradient(circle at 35% 30%,#fff7df,#fbbf24 32%,#b45309 62%,#1a0f02 100%);box-shadow:0 0 45px var(--warn),0 0 100px #fbbf2488}
+.orb-wrap[data-state=listening] + .base + .wave span{background:var(--ok);box-shadow:0 0 6px var(--ok);animation:waveBar .5s ease-in-out infinite alternate}
+.orb-wrap[data-state=thinking] .orb{animation:orbThink 1s ease-in-out infinite;background:radial-gradient(circle at 35% 30%,#fff7df,#fbbf24 32%,#b45309 62%,#1a0f02 100%);box-shadow:0 0 45px var(--warn),0 0 100px rgba(251,191,36,.5)}
 .orb-wrap[data-state=thinking] .ring1{animation-duration:.9s;border-top-color:var(--warn);border-bottom-color:var(--warn)}
 .orb-wrap[data-state=thinking] .ring2{animation-duration:2s;border-left-color:var(--warn);border-right-color:var(--warn)}
 .title{text-align:center;font-family:Orbitron;font-size:22px;letter-spacing:5px;margin-top:2px}
-.subtitle{text-align:center;font-size:12px;color:var(--muted);margin-top:2px;min-height:16px;padding:0 8px}
-#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2;overscroll-behavior:contain}
-.row{display:flex;gap:9px;align-items:flex-start;animation:rise .25s ease-out}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.subtitle{text-align:center;font-size:11px;color:var(--muted);margin-top:2px;min-height:16px;padding:0 8px;letter-spacing:.4px;text-transform:uppercase}
+#chat{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#chat::-webkit-scrollbar{width:5px}
+#chat::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.row{display:flex;gap:9px;align-items:flex-start;animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .row.user{justify-content:flex-end}
-.avatar{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent),var(--deep));display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;border:1px solid var(--accent);color:#fff}
-.avatar.user-av{background:linear-gradient(135deg,#22d3ee,#0ea5e9)}
-.msg{max-width:84%;padding:12px 15px;border-radius:18px;line-height:1.6;font-size:15px;word-break:break-word;overflow-wrap:anywhere}
-.bot-msg{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:6px}
-.user-msg{background:linear-gradient(135deg,#00d4ff,#0369a1);color:var(--usertxt);border-bottom-right-radius:6px;font-weight:600}
+.avatar{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--deep));display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;border:1px solid var(--line-strong);color:#fff;box-shadow:0 0 12px var(--glow)}
+.avatar.user-av{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#001018;box-shadow:none}
+.msg{max-width:85%;padding:12px 15px;border-radius:18px;line-height:1.6;font-size:15px;word-break:break-word;overflow-wrap:anywhere;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.bot-msg{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:6px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.user-msg{background:linear-gradient(135deg,var(--accent),var(--deep));color:var(--usertxt);border-bottom-right-radius:6px;font-weight:600;border:1px solid rgba(255,255,255,.18)}
 .msg .name{font-size:12px;color:var(--accent);font-weight:800;margin-bottom:3px;display:flex;justify-content:space-between;gap:10px}
-body.light .msg .name{color:var(--deep)}
+body.light .msg .name{color:#0369a1}
 .msg .name time{font-weight:600;color:var(--muted);font-size:11px}
 .msg .body{white-space:normal}
 .msg h1,.msg h2,.msg h3{margin:10px 0 4px;font-size:15px;letter-spacing:.3px}
@@ -103,40 +132,55 @@ body.light .msg .name{color:var(--deep)}
 .msg li{margin:2px 0}
 .msg strong{font-weight:800}
 .msg em{font-style:italic}
-.msg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,212,255,.15);padding:1px 6px;border-radius:6px}
-.msg pre{white-space:pre;overflow-x:auto;background:rgba(0,0,0,.45);color:#d6f6ff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5}
+.msg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,212,255,.14);padding:1px 6px;border-radius:6px}
+.msg pre{position:relative;white-space:pre;overflow-x:auto;background:rgba(0,0,0,.5);color:#d6f6ff;border:1px solid var(--line);border-radius:12px;padding:28px 12px 10px;margin:8px 0;font-size:13px;line-height:1.5}
+body.light .msg pre{background:#0b1220}
+.msg pre:before{content:"CODE";position:absolute;top:6px;right:12px;font-size:9px;letter-spacing:2px;color:var(--muted);opacity:.8}
 .msg pre code{background:none;padding:0}
 .msg table{border-collapse:collapse;margin:8px 0;font-size:13px;max-width:100%;display:block;overflow-x:auto}
 .msg th,.msg td{border:1px solid var(--line);padding:4px 8px;text-align:left}
 .msg hr{border:none;border-top:1px solid var(--line);margin:10px 0}
 .msg a{color:var(--accent2);word-break:break-all}
-body.light .msg a{color:var(--deep)}
+body.light .msg a{color:#0369a1}
 .cursor{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink .7s infinite;border-radius:2px}
 .actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.mini{background:rgba(0,212,255,.12);border:1px solid var(--line);color:var(--txt);border-radius:999px;font-size:11px;font-weight:700;padding:4px 10px;cursor:pointer}
-.mini:active{transform:scale(.95)}
+.mini{background:rgba(0,212,255,.1);border:1px solid var(--line);color:var(--txt);border-radius:999px;font-size:11px;font-weight:700;padding:4px 11px;cursor:pointer;transition:.15s}
+.mini:active{transform:scale(.94)}
 .typing .dots{display:inline-flex;gap:5px;align-items:center;height:22px}
 .typing .dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:dot 1s infinite ease-in-out}
 .typing .dots i:nth-child(2){animation-delay:.15s}.typing .dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+/* chips de suggestions */
+#chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px 12px 0;position:relative;z-index:2;flex-shrink:0}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);transition:.15s}
+.chip:active{transform:scale(.94);background:var(--accent);color:#001018}
+#scrollDown{position:absolute;bottom:86px;right:14px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel-strong);color:var(--txt);font-size:16px;cursor:pointer;display:none;box-shadow:0 4px 16px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+#toast{position:fixed;bottom:calc(90px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel-strong);border:1px solid var(--line);color:var(--txt);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:100;opacity:0;transition:.3s;pointer-events:none;backdrop-filter:blur(10px)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #form{flex-shrink:0;padding:10px 12px calc(14px + var(--safe-b));position:relative;z-index:2}
-.input-wrap{display:flex;align-items:center;gap:8px;background:var(--panel-strong);border:2px solid var(--line);border-radius:999px;padding:5px 5px 5px 8px;transition:border-color .2s}
-.input-wrap:focus-within{border-color:var(--accent)}
-.mic{width:42px;height:42px;border-radius:50%;background:rgba(0,212,255,.15);border:1px solid #00d4ff88;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;cursor:pointer;color:var(--txt)}
-.mic.listening{background:var(--ok);color:#000;animation:pulse 1s infinite}
+.input-wrap{display:flex;align-items:center;gap:8px;background:var(--panel-strong);border:2px solid var(--line);border-radius:999px;padding:5px 5px 5px 8px;transition:border-color .2s,box-shadow .2s;backdrop-filter:blur(14px)}
+.input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 20px var(--glow)}
+.mic{width:42px;height:42px;border-radius:50%;background:rgba(0,212,255,.12);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;cursor:pointer;color:var(--txt);transition:.2s}
+.mic.listening{background:var(--ok);color:#001018;border-color:var(--ok);animation:pulse 1s infinite}
+.mic.wake{background:rgba(34,197,94,.25)}
 #input{flex:1;background:transparent;border:none;color:var(--txt);padding:12px 4px;outline:none;font-size:16px;font-weight:600;font-family:inherit;min-width:0}
 #input::placeholder{color:var(--placeholder)}
-#send{width:46px;height:46px;border-radius:50%;background:var(--accent);border:none;color:#000;font-size:19px;cursor:pointer;flex-shrink:0;transition:.2s}
-#send:disabled{opacity:.4;cursor:not-allowed}
-@media (max-height:640px){.orb-wrap{transform:scale(.7);margin:-14px auto -14px}.wave,.base{display:none}}
+#send{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#001018;font-size:19px;cursor:pointer;flex-shrink:0;transition:.2s;box-shadow:0 0 14px var(--glow)}
+#send:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+@media (max-height:640px){.orb-wrap{transform:scale(.68);margin:-16px auto -10px}.wave,.base{display:none}.title{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 </style>
 </head>
-<body>
+<body data-accent="cyan">
 <div id="lock" role="dialog" aria-label="Accès sécurisé">
-  <div class="reactor">J</div>
+  <div class="reactor-wrap">
+    <div class="reactor-ring rr2"></div>
+    <div class="reactor-ring rr1"></div>
+    <div class="reactor">J</div>
+  </div>
   <h1>J.A.R.V.I.S</h1>
-  <p>ACCÈS SÉCURISÉ<br>Entrez le code d'accès Boss</p>
+  <p>ACCÈS SÉCURISÉ<br>Tape le code, Boss</p>
   <input id="codeInput" type="password" placeholder="••••" maxlength="10" inputmode="numeric" autocomplete="off" aria-label="Code d'accès">
   <button id="codeBtn" type="button">DÉVERROUILLER</button>
   <div id="codeError" role="alert"></div>
@@ -150,13 +194,16 @@ body.light .msg a{color:var(--deep)}
     <button class="ctrl active" id="voiceBtn" type="button">🔊 Voix : ON</button>
     <button class="ctrl" id="convBtn" type="button" title="Jarvis se remet à écouter après chaque réponse">💬 Conversation : OFF</button>
     <button class="ctrl" id="wakeBtn" type="button" title="Jarvis écoute en continu et se réveille quand tu dis « Hey Jarvis »">👂 Réveil : OFF</button>
-    <button class="ctrl" id="themeBtn" type="button">☀️ Clair / Sombre</button>
+    <button class="ctrl" id="speedBtn" type="button">⚡ Vitesse : normale</button>
+    <button class="ctrl" id="accentBtn" type="button">🎨 Couleur</button>
+    <button class="ctrl" id="themeBtn" type="button">☀️ Thème</button>
     <button class="ctrl" id="stopBtn" type="button">⏹️ Stop</button>
     <button class="ctrl" id="clearBtn" type="button">🗑️ Effacer</button>
     <button class="ctrl" id="lockBtn" type="button">🔒 Verrouiller</button>
   </div>
   <div class="orb-wrap" id="orbWrap" data-state="idle">
     <div class="ring ring3"></div><div class="ring ring2"></div><div class="ring ring1"></div>
+    <div class="orb-glow"></div>
     <button class="orb" id="orb" type="button" aria-label="Parler à Jarvis"><span>JARVIS</span></button>
   </div>
   <div class="base"></div>
@@ -164,7 +211,10 @@ body.light .msg a{color:var(--deep)}
   <div class="title">JARVIS</div>
   <div class="subtitle" id="statusText" aria-live="polite"></div>
 </header>
+<div id="chips" aria-hidden="true"></div>
 <div id="chat" aria-live="polite"></div>
+<button id="scrollDown" type="button" aria-label="Descendre">↓</button>
+<div id="toast" role="status"></div>
 <form id="form" autocomplete="off">
   <div class="input-wrap">
     <button class="mic" id="micBtn" type="button" aria-label="Micro">🎤</button>
@@ -181,28 +231,49 @@ const MAX_HISTORY  = 20;
 const MAX_STORED   = 100;
 const API_TIMEOUT  = 60000;
 const WAKE_WORD    = ["hey jarvis","et jarvis","hé jarvis"];
+const ACCENTS      = [
+  { id:'cyan',     btn:'🎨 Cyan' },
+  { id:'violet',   btn:'🎨 Violet' },
+  { id:'emeraude', btn:'🎨 Émeraude' },
+  { id:'or',       btn:'🎨 Or' }
+];
+const SPEEDS = [
+  { id:'lente',   btn:'⚡ Vitesse : lente',   rate:0.85 },
+  { id:'normale', btn:'⚡ Vitesse : normale', rate:1.0 },
+  { id:'rapide',  btn:'⚡ Vitesse : rapide',  rate:1.2 }
+];
 const STATUS = {
-  idle:      "ONLINE • CLIQUE SUR LA SPHÈRE OU LE MICRO POUR PARLER",
+  idle:      "ONLINE • SPHÈRE OU MICRO POUR PARLER",
   wake:      "👂 VEILLE ACTIVE • DIS « HEY JARVIS »",
   listening: "🎤 J'ÉCOUTE BOSS... PARLEZ",
   thinking:  "JARVIS RÉFLÉCHIT...",
   speaking:  "JARVIS PARLE..."
 };
 const chat = $('chat'), form = $('form'), input = $('input'), orbWrap = $('orbWrap'),
-      statusText = $('statusText'), micBtn = $('micBtn'), sendBtn = $('send');
+      statusText = $('statusText'), micBtn = $('micBtn'), sendBtn = $('send'),
+      chips = $('chips'), toastEl = $('toast'), scrollBtn = $('scrollDown');
 let history = [], voiceOn = true, convMode = false, wakeMode = false, isLight = false,
+    accentIdx = 0, speedIdx = 1,
     state = "idle", busy = false, recognition = null, speakToken = 0, lastUserText = "";
-let abortCtl = null, timerFired = false, convFailCount = 0;
+let abortCtl = null, timerFired = false;
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} },
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
 function setState(s){
   state = s;
   orbWrap.dataset.state = (s === 'wake') ? 'idle' : s;
   statusText.textContent = STATUS[s] || "";
 }
+/* halo d'ondes vocales */
 document.querySelector('.wave').innerHTML = "<span></span>".repeat(20);
 function tick(){
   const d = new Date();
@@ -217,7 +288,13 @@ function updateNet(){
 }
 addEventListener('online', updateNet); addEventListener('offline', updateNet); updateNet();
 
-/* ---- Verrouillage : les échecs survivent au rechargement ---- */
+/* ---- Bouton descendre ---- */
+function onChatScroll(){ scrollBtn.style.display = (chat.scrollHeight - chat.scrollTop - chat.clientHeight > 140) ? 'block' : 'none'; }
+chat.addEventListener('scroll', onChatScroll);
+scrollBtn.addEventListener('click', () => { chat.scrollTo({top: chat.scrollHeight, behavior:'smooth'}); });
+function stickBottom(){ chat.scrollTop = chat.scrollHeight; onChatScroll(); }
+
+/* ---- Verrouillage persistant ---- */
 let fails = 0;
 function lockedUntil(){ return parseInt(store.get('jarvis_locked_until','0'),10) || 0; }
 async function sha256(s){
@@ -226,18 +303,20 @@ async function sha256(s){
   return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2,'0')).join('');
 }
 function unlock(){
-  $('lock').style.display = 'none';
+  $('lock').classList.add('open');
+  setTimeout(() => { $('lock').style.display = 'none'; }, 520);
   store.set('jarvis_unlocked_until', String(Date.now() + SESSION_DAYS*864e5));
   input.focus();
 }
 function relock(){
   store.del('jarvis_unlocked_until'); store.del('jarvis_unlocked');
   stopAll();
-  $('codeInput').value = ""; $('codeError').textContent = "";
   $('lock').style.display = 'flex';
+  void $('lock').offsetWidth;
+  $('lock').classList.remove('open');
+  $('codeInput').value = ""; $('codeError').textContent = "";
   $('codeInput').focus();
 }
-function setLockBtn(disabled){ $('codeBtn').disabled = disabled; }
 async function checkCode(){
   const err = $('codeError'), box = $('lock');
   const wait = Math.ceil((lockedUntil() - Date.now())/1000);
@@ -257,44 +336,54 @@ async function checkCode(){
     store.set('jarvis_locked_until', String(until));
     store.set('jarvis_fails','0'); fails = 0;
     err.textContent = "Trop d'essais. Accès bloqué 30 secondes.";
-    setLockBtn(true);
-    const waitOut = Math.max(0, until - Date.now());
-    setTimeout(() => {
-      setLockBtn(false);
-      err.textContent = "";
-      $('codeInput').focus();
-    }, waitOut);
+    $('codeBtn').disabled = true;
+    setTimeout(() => { $('codeBtn').disabled = false; err.textContent = ""; $('codeInput').focus(); }, 30000);
   } else err.textContent = "Code incorrect. Accès refusé.";
 }
 $('codeBtn').addEventListener('click', checkCode);
 $('codeInput').addEventListener('keydown', e => { if(e.key === 'Enter') checkCode(); });
 (function(){
   const until = parseInt(store.get('jarvis_unlocked_until','0'),10);
-  if(until > Date.now()) $('lock').style.display = 'none';
-  else{
+  if(until > Date.now()){
+    $('lock').style.display = 'none';
+    $('lock').classList.add('open');
+  } else{
     const w = Math.ceil((lockedUntil() - Date.now())/1000);
     if(w > 0){
       $('codeError').textContent = "Trop d'essais. Réessaie dans " + w + "s.";
-      setLockBtn(true);
-      setTimeout(()=>{
-        setLockBtn(false);
-        $('codeError').textContent = "";
-        $('codeInput').focus();
-      }, lockedUntil() - Date.now());
+      $('codeBtn').disabled = true;
+      setTimeout(() => { $('codeBtn').disabled = false; $('codeError').textContent = ""; $('codeInput').focus(); }, lockedUntil() - Date.now());
     } else $('codeInput').focus();
   }
 })();
 
-/* ---- Thème ---- */
+/* ---- Thème + couleur d'accent + vitesse ---- */
 function applyTheme(light){
   isLight = light;
   document.body.classList.toggle('light', light);
-  $('themeBtn').textContent = light ? "🌙 Sombre" : "☀️ Clair / Sombre";
+  $('themeBtn').textContent = light ? "🌙 Thème" : "☀️ Thème";
   document.querySelector('meta[name=theme-color]').content = light ? "#eff6ff" : "#020a14";
   store.set('jarvis_theme', light ? 'light' : 'dark');
 }
-function toggleTheme(){ applyTheme(!isLight); }
+function applyAccent(i){
+  accentIdx = (i + ACCENTS.length) % ACCENTS.length;
+  document.body.dataset.accent = ACCENTS[accentIdx].id;
+  $('accentBtn').textContent = ACCENTS[accentIdx].btn;
+  const c = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#020a14';
+  document.querySelector('meta[name=theme-color]').content = isLight ? "#eff6ff" : c;
+  store.set('jarvis_accent', String(accentIdx));
+}
+function applySpeed(i){
+  speedIdx = (i + SPEEDS.length) % SPEEDS.length;
+  $('speedBtn').textContent = SPEEDS[speedIdx].btn;
+  store.set('jarvis_speed', String(speedIdx));
+}
+$('themeBtn').addEventListener('click', () => applyTheme(!isLight));
+$('accentBtn').addEventListener('click', () => applyAccent(accentIdx + 1));
+$('speedBtn').addEventListener('click', () => applySpeed(speedIdx + 1));
 applyTheme(store.get('jarvis_theme','dark') === 'light');
+applyAccent(parseInt(store.get('jarvis_accent','0'),10) || 0);
+applySpeed(parseInt(store.get('jarvis_speed','1'),10));
 
 /* ---- Voix ---- */
 let voices = [];
@@ -346,11 +435,12 @@ function speakJarvis(text, force, andListen){
   const chunks = splitSpeech(cleanForSpeech(text)).filter(Boolean);
   if(!chunks.length){ afterSpeech(myToken, andListen); return; }
   const voice = getJarvisVoice();
+  const rate = SPEEDS[speedIdx].rate;
   chunks.forEach((c, i) => {
     const u = new SpeechSynthesisUtterance(c);
     if(voice) u.voice = voice;
     u.lang = voice ? voice.lang : 'fr-FR';
-    u.rate = 1.0; u.pitch = 0.85; u.volume = 1;
+    u.rate = rate; u.pitch = 0.85; u.volume = 1;
     if(i === 0) u.onstart = () => { if(myToken === speakToken) setState('speaking'); };
     const done = () => { if(i === chunks.length - 1) afterSpeech(myToken, andListen); };
     u.onend = done;
@@ -358,9 +448,10 @@ function speakJarvis(text, force, andListen){
     speechSynthesis.speak(u);
   });
 }
+function idleState(){ return (wakeMode || convMode) && !busy ? 'wake' : 'idle'; }
 function afterSpeech(token, andListen){
   if(token !== speakToken) return;
-  if(state === 'speaking' || state === 'thinking') setState(wakeMode || convMode ? 'wake' : 'idle');
+  if(state === 'speaking' || state === 'thinking') setState(idleState());
   const relisten = andListen || (convMode && !busy && !recognition);
   if(relisten && !busy) setTimeout(() => { if(!busy && !recognition) startListening(); }, 350);
 }
@@ -369,7 +460,6 @@ function stopVoice(){
   if('speechSynthesis' in window) speechSynthesis.cancel();
   if(state === 'speaking') setState(idleState());
 }
-function idleState(){ return (wakeMode || convMode) && !busy ? 'wake' : 'idle'; }
 function stopAll(){
   stopVoice();
   if(recognition){ try{ recognition.abort(); }catch(e){} }
@@ -380,42 +470,28 @@ function toggleVoice(){
   $('voiceBtn').textContent = voiceOn ? "🔊 Voix : ON" : "🔇 Voix : OFF";
   $('voiceBtn').classList.toggle('active', voiceOn);
   if(!voiceOn) stopVoice();
+  store.set('jarvis_voice', voiceOn ? '1' : '0');
 }
 function toggleConv(){
   convMode = !convMode;
   $('convBtn').textContent = convMode ? "💬 Conversation : ON" : "💬 Conversation : OFF";
   $('convBtn').classList.toggle('active', convMode);
-  if(!convMode){ idleState(); return; }
-  if(state === 'idle' || state === 'wake' && !busy) startListening();
+  if(!convMode) stopWake();
+  else if(state === 'idle' && !busy) startListening();
+  if(wakeMode && !convMode && !recognition && !busy) wakeLoop();
 }
-
-/* ---- Micro / reconnaissance vocale ---- */
-function makeRecognition(aWake){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){
-    addMsg("Ton navigateur ne supporte pas la reconnaissance vocale. Sur iPhone, utilise Safari ; sur ordinateur, Chrome ou Edge.", 'bot', {noSpeak:true});
-    return null;
-  }
-  const rec = new SR();
-  rec.lang = 'fr-FR';
-  rec.interimResults = true;
-  rec.continuous = aWake;
-  rec.maxAlternatives = 1;
-  return rec;
+function updateMicStyle(){
+  micBtn.classList.toggle('wake', wakeMode && !convMode && !busy);
 }
-function enterIdle(){
-  setState(idleState());
-  if((wakeMode || convMode) && !busy && !recognition) setTimeout(startListening, 400);
-}
-/* Mode réveil : écoute continue, déclenche l'envoi sur « Hey Jarvis » */
+/* ---- Réveil "Hey Jarvis" ---- */
 function wakeLoop(){
-  if(!wakeMode) return;
+  if(!wakeMode || convMode || busy) return;
   const rec = makeRecognition(true);
   if(!rec){ wakeMode = false; return; }
   recognition = rec;
-  const W = $('wakeBtn');
-  W.classList.add('active');
-  setState('wake');
+  $('wakeBtn').classList.add('active');
+  $('wakeBtn').textContent = "👂 Réveil : ON";
+  setState('wake'); updateMicStyle();
   let captured = false;
   rec.onresult = e => {
     let t = "";
@@ -426,37 +502,50 @@ function wakeLoop(){
       captured = true;
       const q = t.slice(t.indexOf(hit) + hit.length).replace(/^[,.!?…\s]+/,'').trim();
       try{ recognition && recognition.abort(); }catch(err){}
-      if(q){ micBtn.classList.remove('listening'); micBtn.textContent = '🎤'; send(q); }
-      else startListening();
-      return;
+      micBtn.classList.remove('listening'); micBtn.textContent = '🎤';
+      if(q) send(q); else startListening();
     }
   };
-  rec.onend = () => { recognition = null; if(wakeMode && !busy && !convMode && !captured) setTimeout(startListening, 300); };
+  rec.onend = () => { recognition = null; updateMicStyle(); if(wakeMode && !busy && !convMode && !captured) setTimeout(wakeLoop, 300); };
   rec.onerror = e => {
-    recognition = null;
+    recognition = null; updateMicStyle();
     if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
       wakeMode = false;
-      $('wakeBtn').classList.remove('active');
-      $('wakeBtn').textContent = "👂 Réveil : OFF";
+      $('wakeBtn').classList.remove('active'); $('wakeBtn').textContent = "👂 Réveil : OFF";
       setState('idle');
       addMsg("Je n'ai pas accès au micro, Boss. Autorise-le dans les réglages du navigateur.", 'bot', {noSpeak:true});
-    } else if(wakeMode && !busy && !convMode) setTimeout(startListening, 600);
+    } else if(wakeMode && !busy && !convMode) setTimeout(wakeLoop, 600);
   };
   try{ rec.start(); }catch(e){ recognition = null; }
 }
 function stopWake(){
   wakeMode = false;
-  $('wakeBtn').classList.remove('active');
-  $('wakeBtn').textContent = "👂 Réveil : OFF";
-  if(recognition){ try{ recognition.abort(); }catch(e){} }
-  setState('idle');
+  $('wakeBtn').classList.remove('active'); $('wakeBtn').textContent = "👂 Réveil : OFF";
+  if(!convMode && recognition){ try{ recognition.abort(); }catch(e){} }
+  updateMicStyle();
+  if(!convMode) setState('idle');
 }
 function toggleWake(){
-  if(wakeMode){ stopWake(); return; }
+  if(wakeMode){ stopWake(); toast("Mode réveil désactivé"); return; }
   wakeMode = true;
   $('wakeBtn').textContent = "👂 Réveil : ON";
+  $('wakeBtn').classList.add('active');
   if(recognition){ try{ recognition.abort(); }catch(e){} }
   else wakeLoop();
+  toast("Dis « Hey Jarvis »");
+}
+function makeRecognition(continuous){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    addMsg("Ton navigateur ne supporte pas la reconnaissance vocale. Sur iPhone, utilise Safari ; sur ordinateur, Chrome ou Edge.", 'bot', {noSpeak:true});
+    return null;
+  }
+  const rec = new SR();
+  rec.lang = 'fr-FR';
+  rec.interimResults = true;
+  rec.continuous = !!continuous;
+  rec.maxAlternatives = 1;
+  return rec;
 }
 function startListening(){
   if(busy) return;
@@ -467,7 +556,7 @@ function startListening(){
   recognition = rec;
   let finalText = "";
   micBtn.classList.add('listening'); micBtn.textContent = '🔴';
-  setState('listening');
+  setState('listening'); updateMicStyle();
   rec.onresult = e => {
     let interim = "";
     for(let i = e.resultIndex; i < e.results.length; i++){
@@ -485,26 +574,24 @@ function startListening(){
   rec.onend = () => {
     recognition = null;
     micBtn.classList.remove('listening'); micBtn.textContent = '🎤';
+    updateMicStyle();
     const t = (finalText || input.value).trim();
-    if(t){ send(t); }
-    else if((convMode || wakeMode) && !busy){
-      /* reprise automatique après un silence ou une coupure iOS */
-      setTimeout(enterIdle, 600);
-    }
+    input.value = "";
+    if(t) send(t);
+    else if((convMode || wakeMode) && !busy) setTimeout(() => { if((convMode || wakeMode) && !busy && !recognition) (wakeMode && !convMode ? wakeLoop() : startListening()); }, 600);
     else setState(idleState());
   };
   try{ rec.start(); }
   catch(e){
     recognition = null;
     micBtn.classList.remove('listening'); micBtn.textContent = '🎤';
+    updateMicStyle();
     setState(idleState());
-    /* garde le mode réveil vivant même si start échoue (limite iOS) */
     if(wakeMode && !convMode) setTimeout(wakeLoop, 800);
   }
 }
 
-/* ---- Rendu riche (Markdown léger, safe par DOM) ---- */
-function esc(s){ return s; } /* tout passe par textContent : jamais d'innerHTML avec du contenu distant */
+/* ---- Rendu Markdown léger, 100% DOM (aucun innerHTML avec contenu distant) ---- */
 function renderRich(container, text){
   const blocks = text.split(/```(?:[\w-]*\n)?/);
   blocks.forEach((chunk, i) => {
@@ -513,13 +600,11 @@ function renderRich(container, text){
       code.textContent = chunk.replace(/\n$/, ''); pre.appendChild(code); container.appendChild(pre);
       return;
     }
-    /* la moitié paire : Markdown ligne par ligne */
     let list = null;
     const lines = chunk.split('\n');
     lines.forEach(line => {
       const li = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
       const h = line.match(/^(#{1,3})\s+(.*)$/);
-      if(/^(\s*\|.*\|\s*)$/.test(line)){ /* tableau simple */ }
       if(li){
         const wantOl = /^\s*\d/.test(line);
         if(!list || (wantOl && list.tagName !== 'OL') || (!wantOl && list.tagName !== 'UL')){
@@ -556,6 +641,18 @@ function renderRich(container, text){
   }
 }
 function timeStr(ts){ return new Date(ts || Date.now()).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); }
+function buildActions(text){
+  const act = document.createElement('div'); act.className = 'actions';
+  const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'mini'; cp.textContent = '📋 Copier';
+  cp.onclick = async () => {
+    try{ await navigator.clipboard.writeText(text); toast("Copié, Boss ✅"); }
+    catch(e){ toast("Impossible de copier ❌"); }
+  };
+  const rp = document.createElement('button'); rp.type = 'button'; rp.className = 'mini'; rp.textContent = '🔊 Écouter';
+  rp.onclick = () => speakJarvis(text, true);
+  act.append(cp, rp);
+  return act;
+}
 function addMsg(text, who, opts = {}){
   const row = document.createElement('div'); row.className = 'row ' + (who === 'user' ? 'user' : '');
   const div = document.createElement('div'); div.className = 'msg ' + (who === 'user' ? 'user-msg' : 'bot-msg');
@@ -565,25 +662,22 @@ function addMsg(text, who, opts = {}){
     const tm = document.createElement('time'); tm.textContent = timeStr(opts.ts);
     n.append(nm, tm); div.appendChild(n);
     const t = document.createElement('div'); t.className = 'body'; renderRich(t, text); div.appendChild(t);
-    if(!opts.noActions){
-      const act = document.createElement('div'); act.className = 'actions';
-      const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'mini'; cp.textContent = '📋 Copier';
-      cp.onclick = async () => { try{ await navigator.clipboard.writeText(text); cp.textContent = '✅ Copié'; setTimeout(()=>cp.textContent='📋 Copier',1500); }catch(e){ cp.textContent = '❌'; } };
-      const rp = document.createElement('button'); rp.type = 'button'; rp.className = 'mini'; rp.textContent = '🔊 Écouter';
-      rp.onclick = () => speakJarvis(text, true);
-      act.append(cp, rp); div.appendChild(act);
-    }
+    if(!opts.noActions) div.appendChild(buildActions(text));
   } else { div.textContent = text; }
   const av = document.createElement('div'); av.className = 'avatar ' + (who === 'user' ? 'user-av' : ''); av.textContent = who === 'user' ? 'B' : 'J';
   if(who === 'user'){ row.append(div, av); } else { row.append(av, div); }
   chat.appendChild(row);
-  chat.scrollTop = chat.scrollHeight;
+  stickBottom();
   return div;
 }
 function showTyping(){
   const el = document.createElement('div'); el.className = 'row typing';
-  el.innerHTML = '<div class="avatar">J</div><div class="msg bot-msg"><div class="dots"><i></i><i></i><i></i></div></div>';
-  chat.appendChild(el); chat.scrollTop = chat.scrollHeight;
+  const av = document.createElement('div'); av.className = 'avatar'; av.textContent = 'J';
+  const div = document.createElement('div'); div.className = 'msg bot-msg';
+  const dots = document.createElement('div'); dots.className = 'dots';
+  dots.innerHTML = '<i></i><i></i><i></i>';
+  div.appendChild(dots); el.append(av, div); chat.appendChild(el);
+  stickBottom();
   return el;
 }
 function addRetry(div, text){
@@ -611,8 +705,19 @@ function clearChat(){
 function greet(){
   const h = new Date().getHours();
   const hello = h < 6 ? "Bonne nuit" : h < 18 ? "Bonjour" : "Bonsoir";
-  addMsg(hello + " Boss. 👑\nJe suis Jarvis, votre assistant IA.\nClique sur la sphère ou le micro pour me parler, ou écris-moi.", 'bot', {noActions:true, noSpeak:true});
+  addMsg(hello + " Boss. 👑\nJe suis **Jarvis**, ton assistant IA.\nClique sur la sphère ou le micro, ou écris-moi.", 'bot', {noActions:true, noSpeak:true});
+  showChips();
 }
+function showChips(){
+  chips.innerHTML = "";
+  const ideas = ["💡 Aide pour mes devoirs", "🧠 Explique-moi un truc", "💻 Code pour un mini-jeu", "😂 Raconte une blague", "🌍 Une info incroyable"];
+  ideas.forEach(txt => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = txt;
+    b.onclick = () => send(txt.replace(/^[^\wÀ-ÿ]+\s*/,''));
+    chips.appendChild(b);
+  });
+}
+function hideChips(){ chips.innerHTML = ""; }
 
 /* ---- Commandes locales ---- */
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
@@ -624,26 +729,32 @@ function localCommand(q){
     return "Nous sommes le " + new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ", Boss.";
   if(/^(mode clair|theme clair|passe en clair)$/.test(t)){ applyTheme(true); return "Mode clair activé."; }
   if(/^(mode sombre|theme sombre|passe en sombre)$/.test(t)){ applyTheme(false); return "Mode sombre activé."; }
+  if(/^(change la couleur|autre couleur|couleur)$/.test(t)){ applyAccent(accentIdx + 1); return "Nouvelle couleur appliquée, Boss."; }
   if(/^(efface|efface tout|nouvelle conversation|reset)$/.test(t)){ return "__CLEAR__"; }
   if(/^(tais.?toi|silence|stop|arr.te de parler)$/.test(t)){ return "__STOP__"; }
   if(/^(r.p.te|encore)$/.test(t)){ return "__REPEAT__"; }
   return null;
 }
 
-/* ---- Envoi avec streaming ---- */
+/* ---- Envoi : streaming si le serveur répond en flux, JSON sinon ---- */
 async function send(raw, opts = {}){
   const text = (raw || "").trim();
   if(!text || busy) return;
   stopVoice();
+  hideChips();
   if(!opts.retry) addMsg(text, 'user');
   input.value = "";
-  convFailCount = 0;
+  lastUserText = text;
   const lc = localCommand(text);
   if(lc === "__CLEAR__"){ clearChat(); return; }
   if(lc === "__STOP__"){ stopAll(); setState(idleState()); return; }
-  if(lc === "__REPEAT__"){ if(lastUserText) speakJarvis(history.filter(m=>m.role==='assistant').slice(-1)[0]?.content || "Rien à répéter, Boss.", true); return; }
+  if(lc === "__REPEAT__"){
+    const last = [...history].reverse().find(m => m.role === 'assistant');
+    if(last) speakJarvis(last.content, true);
+    else toast("Rien à répéter, Boss");
+    return;
+  }
   if(lc){ addMsg(lc, 'bot', {noActions:true}); speakJarvis(lc, false, convMode || wakeMode); return; }
-  lastUserText = text;
   if(!opts.retry){ history.push({role:"user", content:text}); saveHistory(); }
   busy = true; sendBtn.disabled = true;
   setState('thinking');
@@ -653,81 +764,33 @@ async function send(raw, opts = {}){
   const started = Date.now();
   const ticker = setInterval(() => {
     if(state === 'thinking'){
-      const s = Math.floor((Date.now() - started)/1000);
-      statusText.textContent = "JARVIS RÉFLÉCHIT... " + s + "s";
+      statusText.textContent = "JARVIS RÉFLÉCHIT... " + Math.floor((Date.now() - started)/1000) + "s";
     }
   }, 500);
   const timer = setTimeout(() => { timerFired = true; abortCtl.abort(); }, API_TIMEOUT);
-  try{
-    const r = await fetch('/api/chat', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ message: text, history: history.slice(-MAX_HISTORY), stream: true }),
-      signal: abortCtl.signal
-    });
-    if(!r.ok) throw new Error("HTTP " + r.status);
-    typing.remove(); typing = null;
-    setState('thinking');
-    /* Créé un message bot vide et rempli en streaming */
-    const row = document.createElement('div'); row.className = 'row';
-    const av = document.createElement('div'); av.className = 'avatar'; av.textContent = 'J';
-    const div = document.createElement('div'); div.className = 'msg bot-msg';
-    const n = document.createElement('div'); n.className = 'name';
-    const nm = document.createElement('span'); nm.textContent = 'Jarvis •';
-    const tm = document.createElement('time'); tm.textContent = timeStr();
-    n.append(nm, tm);
-    const t = document.createElement('div'); t.className = 'body';
-    div.append(n, t); row.append(av, div); chat.appendChild(row);
-    const cursor = document.createElement('span'); cursor.className = 'cursor'; t.appendChild(cursor);
-    let full = "";
-    function finishStream(){
-      cursor.remove();
-      t.innerHTML = '';
-      renderRich(t, full);
-      addActions(div, full);
-      history.push({role:"assistant", content:full}); saveHistory();
-      busy = false; sendBtn.disabled = false;
-      setState(idleState());
-      chat.scrollTop = chat.scrollHeight;
-      speakJarvis(full, false, convMode || wakeMode);
-    }
-    if(r.body && typeof r.body.getReader === 'function' && (r.headers.get('content-type')||'').includes('text/event-stream')){
-      const reader = r.body.getReader();
-      const dec = new TextDecoder();
-      for(;;){
-        const {done, value} = await reader.read();
-        if(done) break;
-        full += dec.decode(value, {stream:true});
-        t.textContent = full;
-        t.appendChild(cursor);
-        chat.scrollTop = chat.scrollHeight;
-      }
-      if(full.trim()){ finishStream(); return; }
-      /* rien reçu en stream : on tente le JSON */
-      const data = await safeJson(r);
-      cursor.remove();
-      const rep = (data && typeof data.reply === 'string' && data.reply.trim()) ? data.reply : "Pas de réponse Boss, réessaie.";
-      t.innerHTML = ''; renderRich(t, rep);
-      addActions(div, rep);
-      history.push({role:"assistant", content:rep}); saveHistory();
-      busy = false; sendBtn.disabled = false;
-      setState(idleState());
-      speakJarvis(rep, false, convMode || wakeMode);
-    } else {
-      /* repli : réponse JSON classique { reply } */
-      const data = await r.json();
-      cursor.remove();
-      const rep = (data && typeof data.reply === 'string' && data.reply.trim()) ? data.reply : "Pas de réponse Boss, réessaie.";
-      t.innerHTML = ''; renderRich(t, rep);
-      addActions(div, rep);
-      history.push({role:"assistant", content:rep}); saveHistory();
-      busy = false; sendBtn.disabled = false;
-      setState(idleState());
-      chat.scrollTop = chat.scrollHeight;
-      speakJarvis(rep, false, convMode || wakeMode);
-    }
-  }catch(err){
-    if(typing) typing.remove();
+  /* Structure du message bot en cours */
+  const row = document.createElement('div'); row.className = 'row';
+  const av = document.createElement('div'); av.className = 'avatar'; av.textContent = 'J';
+  const div = document.createElement('div'); div.className = 'msg bot-msg';
+  const n = document.createElement('div'); n.className = 'name';
+  const nm = document.createElement('span'); nm.textContent = 'Jarvis •';
+  const tm = document.createElement('time'); tm.textContent = timeStr();
+  n.append(nm, tm);
+  const t = document.createElement('div'); t.className = 'body';
+  div.append(n, t); row.append(av, div);
+  const cursor = document.createElement('span'); cursor.className = 'cursor';
+  function finishStream(full){
+    cursor.remove();
+    t.innerHTML = '';
+    renderRich(t, full);
+    div.appendChild(buildActions(full));
+    history.push({role:"assistant", content:full}); saveHistory();
+    busy = false; sendBtn.disabled = false;
+    setState(idleState());
+    stickBottom();
+    speakJarvis(full, false, convMode || wakeMode);
+  }
+  function fail(err){
     busy = false; sendBtn.disabled = false;
     setState(idleState());
     let msg = "Erreur Boss, réessaie.";
@@ -737,10 +800,51 @@ async function send(raw, opts = {}){
     else if(/HTTP 429/.test(err.message)) msg = "Trop de demandes, Boss. Patiente quelques secondes.";
     else if(/HTTP 5/.test(err.message)) msg = "Le serveur a un souci, Boss. Réessaie dans un instant.";
     const d = addMsg(msg, 'bot', {noActions:true});
-    if(!aborted || timerFired) addRetry(d, text);
     if(!aborted || timerFired){
+      addRetry(d, text);
       if(history.length && history[history.length-1].role === 'user' && history[history.length-1].content === text){ history.pop(); saveHistory(); }
     }
+  }
+  try{
+    const r = await fetch('/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ message: text, history: history.slice(-MAX_HISTORY), stream: true }),
+      signal: abortCtl.signal
+    });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const ct = r.headers.get('content-type') || '';
+    if(r.body && typeof r.body.getReader === 'function' && ct.includes('text/')){
+      /* Mode flux : le serveur envoie le texte brut au fur et à mesure */
+      typing.remove(); typing = null;
+      chat.appendChild(row); stickBottom(); t.appendChild(cursor);
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let full = "";
+      for(;;){
+        const {done, value} = await reader.read();
+        if(done) break;
+        full += dec.decode(value, {stream:true});
+        t.textContent = full;
+        t.appendChild(cursor);
+        stickBottom();
+      }
+      if(full.trim()){ finishStream(full); return; }
+      /* rien reçu en flux : repli JSON */
+      const data = await safeJson(r);
+      const rep = (data && typeof data.reply === 'string' && data.reply.trim()) ? data.reply : "Pas de réponse Boss, réessaie.";
+      finishStream(rep);
+    } else {
+      /* Mode JSON classique { reply } */
+      const data = await r.json();
+      typing.remove(); typing = null;
+      const rep = (data && typeof data.reply === 'string' && data.reply.trim()) ? data.reply : "Pas de réponse Boss, réessaie.";
+      finishStream(rep); /* même rendu propre que le flux */
+      return;
+    }
+  }catch(err){
+    if(typing) typing.remove();
+    fail(err);
   }finally{
     clearInterval(ticker);
     clearTimeout(timer);
@@ -749,28 +853,28 @@ async function send(raw, opts = {}){
   }
 }
 async function safeJson(r){ try{ return await r.json(); }catch(e){ return null; } }
-function addActions(div, text){
-  const act = document.createElement('div'); act.className = 'actions';
-  const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'mini'; cp.textContent = '📋 Copier';
-  cp.onclick = async () => { try{ await navigator.clipboard.writeText(text); cp.textContent = '✅ Copié'; setTimeout(()=>cp.textContent='📋 Copier',1500); }catch(e){ cp.textContent = '❌'; } };
-  const rp = document.createElement('button'); rp.type = 'button'; rp.className = 'mini'; rp.textContent = '🔊 Écouter';
-  rp.onclick = () => speakJarvis(text, true);
-  act.append(cp, rp); div.appendChild(act);
-}
 form.addEventListener('submit', e => { e.preventDefault(); send(input.value); });
 $('orb').addEventListener('click', startListening);
 micBtn.addEventListener('click', startListening);
 $('voiceBtn').addEventListener('click', toggleVoice);
 $('convBtn').addEventListener('click', toggleConv);
 $('wakeBtn').addEventListener('click', toggleWake);
-$('themeBtn').addEventListener('click', toggleTheme);
-$('stopBtn').addEventListener('click', () => { stopAll(); setState(idleState()); });
+$('stopBtn').addEventListener('click', () => { stopAll(); setState(idleState()); toast("Interrompu"); });
 $('clearBtn').addEventListener('click', () => { if(confirm("Effacer toute la conversation ?")) clearChat(); });
 $('lockBtn').addEventListener('click', relock);
-document.addEventListener('visibilitychange', () => { if(document.hidden){ stopVoice(); if(recognition){ try{ recognition.abort(); }catch(e){} } } });
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden){
+    stopVoice();
+    if(recognition){ try{ recognition.abort(); }catch(e){} }
+  }
+});
+voiceOn = store.get('jarvis_voice','1') !== '0';
+$('voiceBtn').textContent = voiceOn ? "🔊 Voix : ON" : "🔇 Voix : OFF";
+$('voiceBtn').classList.toggle('active', voiceOn);
 loadHistory();
 if(history.length){
   history.forEach(m => addMsg(m.content, m.role === 'user' ? 'user' : 'bot', {noSpeak:true}));
+  hideChips();
 } else greet();
 setState(idleState());
 </script>
