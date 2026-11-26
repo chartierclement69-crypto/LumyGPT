@@ -135,7 +135,8 @@ body.light .msg .name{color:#0369a1}
 .msg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,212,255,.14);padding:1px 6px;border-radius:6px}
 .msg pre{position:relative;white-space:pre;overflow-x:auto;background:rgba(0,0,0,.5);color:#d6f6ff;border:1px solid var(--line);border-radius:12px;padding:28px 12px 10px;margin:8px 0;font-size:13px;line-height:1.5}
 body.light .msg pre{background:#0b1220}
-.msg pre:before{content:"CODE";position:absolute;top:6px;right:12px;font-size:9px;letter-spacing:2px;color:var(--muted);opacity:.8}
+.copycode{position:absolute;top:5px;right:8px;font-size:10px;letter-spacing:1px;color:var(--txt);background:rgba(0,212,255,.12);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;font-weight:700}
+.copycode:active{transform:scale(.94)}
 .msg pre code{background:none;padding:0}
 .msg table{border-collapse:collapse;margin:8px 0;font-size:13px;max-width:100%;display:block;overflow-x:auto}
 .msg th,.msg td{border:1px solid var(--line);padding:4px 8px;text-align:left}
@@ -605,7 +606,14 @@ function renderRich(container, text){
   blocks.forEach((chunk, i) => {
     if(i % 2 === 1){
       const pre = document.createElement('pre'), code = document.createElement('code');
-      code.textContent = chunk.replace(/\n$/, ''); pre.appendChild(code); container.appendChild(pre);
+      code.textContent = chunk.replace(/\n$/, ''); pre.appendChild(code);
+      const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'copycode'; cb.textContent = '📋 Copier';
+      cb.onclick = async () => {
+        try{ await navigator.clipboard.writeText(code.textContent); cb.textContent = '✅ Copié'; toast('Code copié, Boss ✅'); setTimeout(()=>{ cb.textContent = '📋 Copier'; }, 1500); }
+        catch(e){ toast('Impossible de copier ❌'); }
+      };
+      pre.appendChild(cb);
+      container.appendChild(pre);
       return;
     }
     let list = null;
