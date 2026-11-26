@@ -199,6 +199,7 @@ body.light .msg a{color:#0369a1}
     <button class="ctrl" id="themeBtn" type="button">☀️ Thème</button>
     <button class="ctrl" id="stopBtn" type="button">⏹️ Stop</button>
     <button class="ctrl" id="clearBtn" type="button">🗑️ Effacer</button>
+    <button class="ctrl" id="scriptBtn" type="button" title="Copier ou partager tout le code de JARVIS">📤 Script</button>
     <button class="ctrl" id="lockBtn" type="button">🔒 Verrouiller</button>
   </div>
   <div class="orb-wrap" id="orbWrap" data-state="idle">
@@ -870,6 +871,24 @@ $('wakeBtn').addEventListener('click', toggleWake);
 $('stopBtn').addEventListener('click', () => { stopAll(); setState(idleState()); toast("Interrompu"); });
 $('clearBtn').addEventListener('click', () => { if(confirm("Effacer toute la conversation ?")) clearChat(); });
 $('lockBtn').addEventListener('click', relock);
+/* Exporter / copier tout le script de JARVIS */
+$('scriptBtn').addEventListener('click', async () => {
+  const clone = document.documentElement.cloneNode(true);
+  const c = clone.querySelector('#chat'); if(c) c.innerHTML = '';
+  const ch = clone.querySelector('#chips'); if(ch) ch.innerHTML = '';
+  const tk = clone.querySelector('#toast'); if(tk){ tk.classList.remove('show'); tk.textContent=''; }
+  const cur = clone.querySelector('.cursor'); if(cur) cur.remove();
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  if(navigator.canShare){
+    try{
+      const file = new File([html], 'jarvis.html', { type:'text/html' });
+      await navigator.share({ files:[file], title:'JARVIS' });
+      return;
+    }catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  try{ await navigator.clipboard.writeText(html); toast("Script copié ✅"); }
+  catch(e){ toast("Impossible de copier ❌"); }
+});
 document.addEventListener('visibilitychange', () => {
   if(document.hidden){
     stopVoice();
