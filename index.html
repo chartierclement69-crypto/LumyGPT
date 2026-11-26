@@ -79,19 +79,19 @@ header{flex-shrink:0;padding:calc(10px + var(--safe-t)) 12px 4px;position:relati
 .ctrl{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.2s;backdrop-filter:blur(10px)}
 .ctrl.active{background:var(--accent);color:#001018;border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
 .ctrl:active{transform:scale(.95)}
-.orb-wrap{position:relative;width:190px;height:190px;margin:12px auto 0;display:flex;align-items:center;justify-content:center;transition:transform .3s}
-.orb{position:relative;width:128px;height:128px;border-radius:50%;border:2px solid rgba(255,255,255,.25);color:#fff;background:radial-gradient(circle at 34% 28%,#eafcff,var(--accent) 30%,var(--deep) 62%,#020a14 100%);box-shadow:0 0 35px var(--accent),0 0 90px var(--glow),inset 0 0 30px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;animation:orbFloat 3.4s ease-in-out infinite;z-index:2;cursor:pointer;transition:box-shadow .3s,background .3s}
-@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.03)}}
-.orb span{font-family:Orbitron;font-size:15px;letter-spacing:3px;text-shadow:0 0 12px #fff;pointer-events:none}
-.orb-glow{position:absolute;width:128px;height:128px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--glow),transparent 30%);animation:spin 3.5s linear infinite;filter:blur(10px);opacity:.8;pointer-events:none}
+.orb-wrap{position:relative;width:138px;height:138px;margin:6px auto 0;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.orb{position:relative;width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.25);color:#fff;background:radial-gradient(circle at 34% 28%,#eafcff,var(--accent) 30%,var(--deep) 62%,#020a14 100%);box-shadow:0 0 28px var(--accent),0 0 70px var(--glow),inset 0 0 24px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;animation:orbFloat 3.4s ease-in-out infinite;z-index:2;cursor:pointer;transition:box-shadow .3s,background .3s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03)}}
+.orb span{font-family:Orbitron;font-size:11px;letter-spacing:2px;text-shadow:0 0 12px #fff;pointer-events:none}
+.orb-glow{position:absolute;width:92px;height:92px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--glow),transparent 30%);animation:spin 3.5s linear infinite;filter:blur(8px);opacity:.8;pointer-events:none}
 .ring{position:absolute;border-radius:50%;pointer-events:none}
-.ring1{width:158px;height:158px;border:2px solid transparent;border-top-color:var(--accent);border-bottom-color:var(--accent);animation:spin 4s linear infinite}
-.ring2{width:180px;height:180px;border:1px solid transparent;border-left-color:var(--accent2);border-right-color:var(--accent2);animation:spinRev 7s linear infinite;opacity:.7}
-.ring3{width:198px;height:198px;border:1px dashed var(--line);animation:spin 14s linear infinite}
+.ring1{width:112px;height:112px;border:2px solid transparent;border-top-color:var(--accent);border-bottom-color:var(--accent);animation:spin 4s linear infinite}
+.ring2{width:128px;height:128px;border:1px solid transparent;border-left-color:var(--accent2);border-right-color:var(--accent2);animation:spinRev 7s linear infinite;opacity:.7}
+.ring3{width:140px;height:140px;border:1px dashed var(--line);animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinRev{to{transform:rotate(-360deg)}}
-.base{width:160px;height:18px;margin:2px auto 0;background:radial-gradient(ellipse,var(--glow),transparent 70%);border-radius:50%;filter:blur(3px)}
-.wave{display:flex;gap:3px;align-items:center;justify-content:center;height:22px;margin:8px 0 2px;opacity:.35;transition:opacity .3s}
+.base{width:110px;height:14px;margin:2px auto 0;background:radial-gradient(ellipse,var(--glow),transparent 70%);border-radius:50%;filter:blur(3px)}
+.wave{display:flex;gap:3px;align-items:center;justify-content:center;height:18px;margin:6px 0 2px;opacity:.35;transition:opacity .3s}
 .wave span{width:3px;background:var(--accent);border-radius:99px;height:6px;box-shadow:0 0 6px var(--accent)}
 @keyframes waveBar{from{height:5px}to{height:20px}}
 @keyframes orbTalk{0%,100%{transform:scale(1)}25%{transform:scale(1.12) translateY(-2px)}50%{transform:scale(.96)}75%{transform:scale(1.08)}}
@@ -168,7 +168,7 @@ body.light .msg a{color:#0369a1}
 #input::placeholder{color:var(--placeholder)}
 #send{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#001018;font-size:19px;cursor:pointer;flex-shrink:0;transition:.2s;box-shadow:0 0 14px var(--glow)}
 #send:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-@media (max-height:640px){.orb-wrap{transform:scale(.68);margin:-16px auto -10px}.wave,.base{display:none}.title{display:none}}
+@media (max-height:640px){.orb-wrap{transform:scale(.8);margin:-10px auto -6px}.wave,.base{display:none}.title{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -408,7 +408,7 @@ function unlockSpeech(){
 }
 addEventListener('pointerdown', unlockSpeech, {once:true});
 function cleanForSpeech(t){
-  return t
+  return tidy(t)
     .replace(/```[\s\S]*?```/g, ' (bloc de code) ')
     .replace(/`([^`]*)`/g, '$1')
     .replace(/https?:\/\/\S+/g, ' lien ')
@@ -592,6 +592,13 @@ function startListening(){
 }
 
 /* ---- Rendu Markdown léger, 100% DOM (aucun innerHTML avec contenu distant) ---- */
+/* Nettoie les caractères parasites (ex : "&€#§", contrôles invisibles) hors blocs de code */
+function tidy(t){
+  return String(t)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/([&€#§$£¥¤~^`|\\<>]{3,})/g, '')
+    .replace(/🤖|👨‍💻|🧵|🪄/g, '');
+}
 function renderRich(container, text){
   const blocks = text.split(/```(?:[\w-]*\n)?/);
   blocks.forEach((chunk, i) => {
@@ -626,6 +633,7 @@ function renderRich(container, text){
     });
   });
   function inline(el, s){
+    s = tidy(s);
     s.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|https?:\/\/[^\s<>")']+)/g).forEach(tok => {
       if(!tok) return;
       if(tok.startsWith('`') && tok.endsWith('`') && tok.length > 2){
@@ -825,7 +833,7 @@ async function send(raw, opts = {}){
         const {done, value} = await reader.read();
         if(done) break;
         full += dec.decode(value, {stream:true});
-        t.textContent = full;
+        t.textContent = tidy(full);
         t.appendChild(cursor);
         stickBottom();
       }
