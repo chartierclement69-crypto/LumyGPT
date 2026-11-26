@@ -137,6 +137,14 @@ body.light .msg .name{color:#0369a1}
 body.light .msg pre{background:#0b1220}
 .copycode{position:absolute;top:5px;right:8px;font-size:10px;letter-spacing:1px;color:var(--txt);background:rgba(0,212,255,.12);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;font-weight:700}
 .copycode:active{transform:scale(.94)}
+.copycode.fs{right:auto;left:8px}
+/* Vue plein écran du script */
+#codeView{position:fixed;inset:0;z-index:150;background:radial-gradient(circle at 50% -10%,#0e3358,#020a14 70%);display:none;flex-direction:column;padding:calc(10px + var(--safe-t)) 10px calc(10px + var(--safe-b))}
+#codeView.open{display:flex}
+.cv-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.cv-title{font-family:Orbitron;letter-spacing:2px;font-size:13px;color:var(--accent)}
+.cv-actions{display:flex;gap:6px}
+#cvPre{flex:1;overflow:auto;margin:0;padding:14px;border-radius:14px;font-size:13px;line-height:1.55;-webkit-overflow-scrolling:touch}
 .msg pre code{background:none;padding:0}
 .msg table{border-collapse:collapse;margin:8px 0;font-size:13px;max-width:100%;display:block;overflow-x:auto}
 .msg th,.msg td{border:1px solid var(--line);padding:4px 8px;text-align:left}
@@ -216,6 +224,16 @@ body.light .msg a{color:#0369a1}
 <div id="chips" aria-hidden="true"></div>
 <div id="chat" aria-live="polite"></div>
 <button id="scrollDown" type="button" aria-label="Descendre">↓</button>
+<div id="codeView" role="dialog" aria-label="Script en plein écran">
+  <div class="cv-bar">
+    <span class="cv-title">📄 SCRIPT</span>
+    <div class="cv-actions">
+      <button class="ctrl" id="cvCopy" type="button">📋 Copier</button>
+      <button class="ctrl" id="cvClose" type="button">✕ Fermer</button>
+    </div>
+  </div>
+  <pre id="cvPre"><code id="cvCode"></code></pre>
+</div>
 <div id="toast" role="status"></div>
 <form id="form" autocomplete="off">
   <div class="input-wrap">
@@ -612,7 +630,9 @@ function renderRich(container, text){
         try{ await navigator.clipboard.writeText(code.textContent); cb.textContent = '✅ Copié'; toast('Code copié, Boss ✅'); setTimeout(()=>{ cb.textContent = '📋 Copier'; }, 1500); }
         catch(e){ toast('Impossible de copier ❌'); }
       };
-      pre.appendChild(cb);
+      const ov = document.createElement('button'); ov.type = 'button'; ov.className = 'copycode fs'; ov.textContent = '⛶ Grand écran';
+      ov.onclick = () => openCodeView(code.textContent);
+      pre.appendChild(cb); pre.appendChild(ov);
       container.appendChild(pre);
       return;
     }
@@ -879,6 +899,18 @@ $('wakeBtn').addEventListener('click', toggleWake);
 $('stopBtn').addEventListener('click', () => { stopAll(); setState(idleState()); toast("Interrompu"); });
 $('clearBtn').addEventListener('click', () => { if(confirm("Effacer toute la conversation ?")) clearChat(); });
 $('lockBtn').addEventListener('click', relock);
+/* Vue plein écran du script */
+let cvText = '';
+function openCodeView(codeText){
+  cvText = String(codeText || '');
+  $('cvCode').textContent = cvText;
+  $('codeView').classList.add('open');
+}
+$('cvClose').addEventListener('click', () => $('codeView').classList.remove('open'));
+$('cvCopy').addEventListener('click', async () => {
+  try{ await navigator.clipboard.writeText(cvText); toast("Script copié ✅"); }
+  catch(e){ toast("Impossible de copier ❌"); }
+});
 /* Exporter / copier tout le script de JARVIS */
 $('scriptBtn').addEventListener('click', async () => {
   const clone = document.documentElement.cloneNode(true);
