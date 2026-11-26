@@ -201,6 +201,7 @@ body.light .msg a{color:#0369a1}
   </div>
   <div class="controls">
     <button class="ctrl active" id="voiceBtn" type="button">🔊 Voix : ON</button>
+    <button class="ctrl" id="voiceSelBtn" type="button" title="Choisir la voix de Jarvis">🎙️ Voix : auto</button>
     <button class="ctrl" id="convBtn" type="button" title="Jarvis se remet à écouter après chaque réponse">💬 Conversation : OFF</button>
     <button class="ctrl" id="wakeBtn" type="button" title="Jarvis écoute en continu et se réveille quand tu dis « Hey Jarvis »">👂 Réveil : OFF</button>
     <button class="ctrl" id="speedBtn" type="button">⚡ Vitesse : normale</button>
@@ -406,20 +407,41 @@ applyAccent(parseInt(store.get('jarvis_accent','0'),10) || 0);
 applySpeed(parseInt(store.get('jarvis_speed','1'),10));
 
 /* ---- Voix ---- */
-let voices = [];
-function loadVoices(){ if('speechSynthesis' in window) voices = speechSynthesis.getVoices(); }
+let voices = [], voiceList = [];
+let voiceIdx = parseInt(store.get('jarvis_voice_idx','-1'),10);
+function loadVoices(){
+  if('speechSynthesis' in window){
+    voices = speechSynthesis.getVoices();
+    voiceList = voices.filter(v => v.lang && /^fr/i.test(v.lang));
+    if(voiceIdx >= voiceList.length) voiceIdx = -1;
+  }
+}
 loadVoices();
 if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = loadVoices;
-function getJarvisVoice(){
-  if(!voices.length) loadVoices();
-  const fr = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
-  return fr.find(v => /thomas|antoine|hugo|paul|henri|nicolas|male|homme/i.test(v.name))
-      || fr.find(v => /google/i.test(v.name))
-      || fr[0]
-      || voices.find(v => v.lang === 'en-GB' && /daniel|male/i.test(v.name))
-      || voices.find(v => v.lang && v.lang.startsWith('en'))
-      || null;
+/* Préfère une voix féminine française gentille */
+function defaultVoiceIdx(){
+  if(!voiceList.length) return -1;
+  const fem = voiceList.findIndex(v => /amelie|amélie|audrey|marie|julie|virginie|aurore|chloe|chloé|elsa|léa|lea|celine|céline|charlotte|female|femme/i.test(v.name));
+  return fem >= 0 ? fem : 0;
 }
+function currentVoice(){
+  if(!voiceList.length) loadVoices();
+  if(voiceIdx >= 0 && voiceList[voiceIdx]) return voiceList[voiceIdx];
+  const d = defaultVoiceIdx();
+  return d >= 0 ? voiceList[d] : null;
+}
+function voiceShortName(v){ return (v.name || 'voix').replace(/\s*\(.*?\)\s*/g,' ').trim().slice(0,16); }
+function applyVoice(i, announce){
+  loadVoices();
+  if(!voiceList.length){ toast("Aucune voix française trouvée"); return; }
+  const start = (i < 0) ? defaultVoiceIdx() : i;
+  voiceIdx = (start + voiceList.length) % voiceList.length;
+  $('voiceSelBtn').textContent = '🎙️ ' + voiceShortName(voiceList[voiceIdx]);
+  store.set('jarvis_voice_idx', String(voiceIdx));
+  if(announce) toast('Voix : ' + voiceShortName(voiceList[voiceIdx]));
+}
+$('voiceSelBtn').addEventListener('click', () => applyVoice(voiceIdx + 1, true));
+applyVoice(voiceIdx);
 let speechUnlocked = false;
 function unlockSpeech(){
   if(speechUnlocked || !('speechSynthesis' in window)) return;
@@ -454,13 +476,13 @@ function speakJarvis(text, force, andListen){
   speechSynthesis.cancel();
   const chunks = splitSpeech(cleanForSpeech(text)).filter(Boolean);
   if(!chunks.length){ afterSpeech(myToken, andListen); return; }
-  const voice = getJarvisVoice();
+  const voice = currentVoice();
   const rate = SPEEDS[speedIdx].rate;
   chunks.forEach((c, i) => {
     const u = new SpeechSynthesisUtterance(c);
     if(voice) u.voice = voice;
     u.lang = voice ? voice.lang : 'fr-FR';
-    u.rate = rate; u.pitch = 0.85; u.volume = 1;
+    u.rate = rate; u.pitch = 1.05; u.volume = 1;
     if(i === 0) u.onstart = () => { if(myToken === speakToken) setState('speaking'); };
     const done = () => { if(i === chunks.length - 1) afterSpeech(myToken, andListen); };
     u.onend = done;
